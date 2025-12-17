@@ -818,6 +818,9 @@ _MULTIMODAL_EXAMPLE_MODELS = {
         min_transformers_version="4.57",
     ),
     "RForConditionalGeneration": _HfExamplesInfo("YannQi/R-4B", trust_remote_code=True),
+    "ShieldGemma2ForImageClassification": _HfExamplesInfo(
+        "google/shieldgemma-2-4b-it", min_transformers_version="4.57"
+    ),
     "SkyworkR1VChatModel": _HfExamplesInfo(
         "Skywork/Skywork-R1V-38B", trust_remote_code=True
     ),
