@@ -172,6 +172,13 @@ class ShieldGemma2MultiModalProcessor(
         mm_kwargs: Mapping[str, object],
         tok_kwargs: Mapping[str, object],
     ) -> BatchFeature:
+        # ShieldGemma2Processor requires images - handle text-only case
+        # (used during profiling/dummy input generation)
+        tokenizer = self.info.get_tokenizer()
+        if not mm_data:
+            prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
+            return BatchFeature(dict(input_ids=[prompt_ids]), tensor_type="pt")
+
         processed_outputs = super()._call_hf_processor(
             prompt,
             mm_data,
