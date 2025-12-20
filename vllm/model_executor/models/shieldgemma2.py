@@ -185,6 +185,13 @@ class ShieldGemma2MultiModalProcessor(
             mm_kwargs,
             tok_kwargs,
         )
+
+        # Ensure input_ids is 2D (batched) - ShieldGemma2Processor returns 1D
+        if "input_ids" in processed_outputs:
+            input_ids = processed_outputs["input_ids"]
+            if input_ids.dim() == 1:
+                processed_outputs["input_ids"] = input_ids.unsqueeze(0)
+
         return processed_outputs
 
     def _get_mm_fields_config(
